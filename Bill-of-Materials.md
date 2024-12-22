@@ -27,3 +27,4 @@ Mouser # | Mfr. # | Manufacturer | Description | Order Qty. | Price (USD) | Ext.
 523-L17DEFRA09S | L17DEFRA09S | Amphenol | D-Sub Standard Connectors 9 pin gold flash; female | 1 | $2.15 | $2.15
 523-L17DEFRA09P | L17DEFRA09P | Amphenol | D-Sub Standard Connectors 9 pin gold flash; male | 1 | $2.81 | $2.81
 517-3365/9FT | 3365/09-CUT-LENGTH | 3M | Flat Cables .050 9 COND. 28AWG ROUND 1PC=1FT | 6 | $0.45 | $2.70
+ &nbsp; | MC68B50CP |  | 68B50 ACIA | 2 | | 
