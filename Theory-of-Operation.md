@@ -1,0 +1,40 @@
+## 88-2 SERIAL INPUT/OUTPUT BOARD REV 1 OPERATION
+The 88-2SIOR1 board is designed around an ACIA (an asynchronous communications interface adaptor). The ACIA (68B50 ICs U4 and U5) contains both the control register and the status register, so that most options are software selectable. The only two options under hardware control are the address select and the baud-rate select. Baud-rate select can also be altered under software control. Each board contains up to two ACIAs or "ports".
+
+### BACKGROUND THEORY
+NOTE: See block diagram on page 3.
+
+The ALTAIR 8800 allows for up to 256 addresses reserved for Input/Output devices. The "IN" and "OUT" instructions to the central processing unit (CPU) distinguish I/O addresses from memory addresses, thus enabling the CPU to maintain full memory capability during I/O operations.
+
+"IN" and "OUT" instructions work as follows: Each instruction contains two bytes and requires three machine cycles to execute. During machine cycles 1 and 2 (M1, M2) bytes 1 and 2 of the instruction uare fetched from memory by the CPU. Byte 1 is the instruction code ("IN" = 333, "OUT" = 323), and byte 2 is the device address (0-377).
+
+During machine cycle 3 (M3), data is transferred as follows: During the first clock period'(T1) of M3, the I/O device address (byte 2 of the instruction) is p1aced on the "address" buss. Only 8 bits are used for I/O device addresses so that the address appears on both the lower lines (A0-A7) and the upper lines (A8-A15). The status signals of T2 distinguish device address operations from memory operations. During T2, the status information is latched and sent to the system buss. The status signal for "IN" instruction is "SINP" and the status signal for the "OUT" instruction is "SOUT". Except for the I/O status signal, T3 of M3 appears identical to a memory operation.
+
+Data is strobed into the accumulator with PDBIN for "IN" operations. The accumulator is placed on the data buss and strobed out with /PWR for "OUT" operations. The device and interface are responsible for assuring that data is on the buss when the CPU requires it and that the device receives data during /PWR in an "OUT" operation.
+
+### ADDRESS SELECTION
+
+The 88-2SIOR1 board provides six address lines that enable address selection. These six lines provide 64 possible addresses which are selected in increments of four. The four addresses are the data transfer and control/status channels of Port 0 and Port 1. To illustrate, the first board includes addresses 0-3, the second 4-7, etc. up to addresses 252-255 (0FCH-0FFH). Note that address 255 (0FFH) is the front panel sense switch and should not be used.
+
+The address selection chart on pages 21 and 22 of the Assembly Manual shows the correct switch settings for any desired address. The switches represent address lines A2-A7. Address lines A0 and A1 cause register selection and port selection respectively. These two address lines are software controlled and select registers and ports according to the following chart. This example shows selection for address 0 (00H).
+
+DO TABLE
+
+If, for example, address 16 (10H) is selected via jumpers, the four addresses for the board are as follows:
+
+DO TABLE
+
+If "OUT, 70" or 323 Byte 1
+106 Byte 2 (octa1 106 = 70 decimal)
+
+were executed, the accumulator would be written into the control register of the second port on the 2SIOR1 board, which is strapped at location 16 (10H).
+
+### STATUS REGISTER
+
+Information on the status of the port is available by reading the ACIA Status Register. Information stored in this register indicates the status of the Transmit Data Register, the Receive Data Register and error logic, and the peripheral/modem status inputs of the port.
+
+Receive Data Register Full (RDRF), Bit 0 - Receive Data Register Full indicates that received data has been transferred to the Receive Data Register. RDRF is cleared after a read of the Receive Data Register or by a master reset. The cleared or empty state indicates that the contents of the Receive Data Register are not current. /Data Carrier Detect being high also causes RDRF to indicate empty.
+
+Transmit Data Register Empty (TDRE), Bit I - The Transmit Data Register Empty bit being set high indicates that the Transmit Data Register contents have been transferred and that new data may be entered. The low state indicates that the register is full and that transmission of a new character has not begun since the last write data command.
+
+/Data Carrier Detect (/DCD), Bit 2, - The /Data Carrier Detect bit will be high when the /DCD/input from a modem has gone high to indicate that a carrier is not present. This bit going high causes an Interrupt Request to be generated when the Receive Interrupt Enable is set. It remains high after the /DCD input is returned low until cleared by first reading the Status Register and then the Data Register or until a master reset occurs. If the /DCD input remains high after read status and read data or master reset have occurred, the /DCD status bit remains high and will follow the /DCD input.
