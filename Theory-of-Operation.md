@@ -18,16 +18,43 @@ The 88-2SIOR1 board provides six address lines that enable address selection. Th
 
 The address selection chart on pages 21 and 22 of the Assembly Manual shows the correct switch settings for any desired address. The switches represent address lines A2-A7. Address lines A0 and A1 cause register selection and port selection respectively. These two address lines are software controlled and select registers and ports according to the following chart. This example shows selection for address 0 (00H).
 
-DO TABLE
+| A0 | A1 | PORT # | OUPUT FUNCTION | INPUT FUNCTION |
+| :---: | :---: | :---: | --- | --- | 
+| 0  | 0 | 01 | Control Register | Status Register |
+| 1  | 0 | 01 | Output Data | Input Data |
+| 0  | 1 | 02 | Control Register | Status Register |
+| 1  | 1 | 02 | Output Data | Input Data |
 
 If, for example, address 16 (10H) is selected via jumpers, the four addresses for the board are as follows:
 
-DO TABLE
+| Address | Function |
+| --- | --- |
+| 16 (10H) | 1st Port, Control/Status |
+| 17 (11H) | 1st Port, Data In/Out |
+| 18 (12H) | 2nd Port, Control/Status |
+| 19 (13H) | 2nd Port, Data In/Out |
 
-If "OUT, 70" or 323 Byte 1
-106 Byte 2 (octa1 106 = 70 decimal)
+If "OUT, 18" or 323 Byte 1  
+ 022 Byte 2 (octa1 022 = 18 decimal)
 
 were executed, the accumulator would be written into the control register of the second port on the 2SIOR1 board, which is strapped at location 16 (10H).
+
+### SOFTWARE OPTIONS
+
+Each port has an 8-bit software control register that allows port configuration under software control. Each bit is defined below.
+
+| 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| In<br />Interrupt | Out<br />Interrupt | Out<br />Interrupt | Transmission<br />Bits | Transmission<br />Bits | Transmission<br />Bits | Clock Divide<br />And Reset | Clock Divide<br />And Reset |
+
+The first two data bits, 0 and 1, control the internal clock divide circuit and the master reset according to the following chart:
+
+| BIT 1 | BIT 0 | FUNCTION |
+| :---: | :---: | --- |
+| 0 | 0 | Divide Clock by 1 |
+| 0 | 1 | Divide Clock by 16 |
+| 1 | 0 | Divide Clock by 64 |
+| 1 | 1 | Master Reset |
 
 ### STATUS REGISTER
 
