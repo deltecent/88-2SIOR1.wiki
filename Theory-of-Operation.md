@@ -56,6 +56,51 @@ The first two data bits, 0 and 1, control the internal clock divide circuit and 
 | 1 | 0 | Divide Clock by 64 |
 | 1 | 1 | Master Reset |
 
+Normal operations output bits 0 and 1 as equal to 1, and reset the ACIA. Next, bits 0 and 1 are output as equal to 1 and 0 respectively, since the normal incoming clock frequency is 16 times the baud rate. (i. e. When any one of the eight baud rates that appear on the silk-screened board is desired, the Divide by 16 mode should be used.)
+
+In order to select any one of the four additional baud rates, use the Divide by 64 mode (data bits 0 and 1 are equal to 0 and 1 respectively). Next, select the associated baud rate from the following chart:
+
+| DESIRED BAUD RATE | SELECTED BAUD RATE |
+| :---: | :---: |
+| 27.5 | 110 |
+| 37.5 | 150 |
+| 75.0 | 300 |
+| 600 | 2400 |
+
+Note that the selected baud rate is four times greater than the desired baud rate, since the incoming frequency is 16 times the baud rate and is divided by 64 in the ACIA (64 / 16 or 4).
+
+The next three bits of the control register determine word length, parity, and number of stop bits. Consult your I/O device manual for the configuration required. Then, set the bits accordingly to the following table.
+
+| BIT 4 | BIT 3 | BIT 2 | # of<br />Data Bits | # of<br />Stop Bits | Parity |
+| :--: | :--: | :--: | :--: | :--: | :--: |
+| 0 | 0 | 0 | 7 | 2 | Even |
+| 0 | 0 | 1 | 7 | 2 | Odd |
+| 0 | 1 | 0 | 7 | 1 | Even |
+| 0 | 1 | 1 | 7 | 1 | Odd |
+| 1 | 0 | 0 | 8 | 2 | None |
+| 1 | 0 | 1 | 8 | 1 | None |
+| 1 | 1 | 0 | 8 | 1 | Even |
+| 1 | 1 | 1 | 8 | 1 | Odd |
+
+The last three bits of the register control interrupts and I/0 device
+handshake, as shown below:
+
+| BIT 7 | BIT 6 | BIT 5 | Function |
+| :---: | :---: | :---: | --- |
+| X | 0 | 0 | /RTS = low (RTS high), transmitting interrupt disabled |
+| X | 0 | 1 | /RTS = low (RTS high), transmitting interrupt enabled |
+| X | 1 | 0 | /RTS = high (RTS low), transmitting interrupt disabled |
+| X | 1 | 1 | /RTS = high (RTS low), transmits a break level on the transmit data output, Transmit interrupt disabled |
+| 0 | X | X | Receive interrupt disabled |
+| 1 | X | X | Receive interrupt enabled |
+
+Ihe following table shows the initialization for a Teletype with 8 data bits, 2 stop bits and no parity. Both receive and transmit interrupts are enabled. This example illustrates the initialization when I/O address = 16 (10H).
+
+| OCTAL CODE | ASM | FUNCTION |
+| :---: | --- | --- |
+| 076<br/>003<br />323<br />022 | MVI A,03H<br /><br />OUT 10H | Reset Port |
+| 076<br/>261<br />323<br />022 | MVI A,0B1H<br /><br />OUT 10H | Set up for 8 data bits,<br />divide by 16 mode,<br />/RTS= low, transmit and<br />receive interrupts enabled. |
+
 ### STATUS REGISTER
 
 Information on the status of the port is available by reading the ACIA Status Register. Information stored in this register indicates the status of the Transmit Data Register, the Receive Data Register and error logic, and the peripheral/modem status inputs of the port.
