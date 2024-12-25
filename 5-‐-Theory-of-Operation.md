@@ -105,9 +105,13 @@ Ihe following table shows the initialization for a Teletype with 8 data bits, 2 
 
 Information on the status of the port is available by reading the ACIA Status Register. Information stored in this register indicates the status of the Transmit Data Register, the Receive Data Register and error logic, and the peripheral/modem status inputs of the port.
 
+| BIT 7 | BIT 6 | BIT 5 | BIT 4 | BIT 3 | BIT 2 | BIT 1 | BIT 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| IRQ | PE | OVRN | FE | /CTS | /DCD | TDRE | RDRF |
+
 Receive Data Register Full (RDRF), Bit 0 - Receive Data Register Full indicates that received data has been transferred to the Receive Data Register. RDRF is cleared after a read of the Receive Data Register or by a master reset. The cleared or empty state indicates that the contents of the Receive Data Register are not current. /Data Carrier Detect being high also causes RDRF to indicate empty.
 
-Transmit Data Register Empty (TDRE), Bit I - The Transmit Data Register Empty bit being set high indicates that the Transmit Data Register contents have been transferred and that new data may be entered. The low state indicates that the register is full and that transmission of a new character has not begun since the last write data command.
+Transmit Data Register Empty (TDRE), Bit 1 - The Transmit Data Register Empty bit being set high indicates that the Transmit Data Register contents have been transferred and that new data may be entered. The low state indicates that the register is full and that transmission of a new character has not begun since the last write data command.
 
 /Data Carrier Detect (/DCD), Bit 2, - The /Data Carrier Detect bit will be high when the /DCD/input from a modem has gone high to indicate that a carrier is not present. This bit going high causes an Interrupt Request to be generated when the Receive Interrupt Enable is set. It remains high after the /DCD input is returned low until cleared by first reading the Status Register and then the Data Register or until a master reset occurs. If the /DCD input remains high after read status and read data or master reset have occurred, the /DCD status bit remains high and will follow the /DCD input.
 
