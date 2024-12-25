@@ -1,6 +1,8 @@
+### I/O Port Address Selection
+
 The four hexadecimal addresses noted in the chart below represent the control and data channels of Ports 0 and 1. Even-numbered addresses indicate control channels and odd-numbered addresses indicate data channels. The first two addresses are Port 0 and the second two are Port 1, so that for addresses 00H-03H, 00H is the control channel of Port 0; 01H is the data channel of Port 0; 02H is the control channel of Port 1; and 03H is the data channel of Port 1. The base I/O port address is configured using SW7.
 
-### SW7 I/O ADDRESS SELECTION CHART
+#### SW7 I/O ADDRESS SELECTION CHART
 
 | Address<br />Hexadecimal | A2 | A3 | A4 | A5 | A6 | A7 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
