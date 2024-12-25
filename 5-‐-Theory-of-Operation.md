@@ -131,7 +131,7 @@ SPECIAL NOTE: MITS software assumes that the 2-SIO board is addressed at locatio
 
 Note that if the 2-SIO boot loader is used, first start the program (push STOP/RUN switch to RUN), then start the reader.
 
-## ELECTRONIC THEORY
+### ELECTRONIC THEORY
 
 Selection
 
