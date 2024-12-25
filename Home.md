@@ -2,7 +2,7 @@ The 88-2 Serial Input/Output Board Rev 1 ("88-2SIOR1") is a redesigned and funct
 
 * TTL and Current Loop are not supported
 * DTK/Intel/Supermicro/Crossed IDC headers for RS-232 cables
-* 1800 baud rate is not supported
+* 150 and 1800 baud rates are not supported
 * Additional 38.4K and 78.6K supported baud rates
 * 68B50 ACIA required for 76.8K baud rate
 
