@@ -133,6 +133,14 @@ Note that if the 2-SIO boot loader is used, first start the program (push STOP/R
 
 ### ELECTRONIC THEORY
 
-Selection
+Address Decoder
 
 Address lines A2-A7 and the selected address at SW7 A2-A7 are fed to U10 and U11. If the incoming address matches the selected address, U11 P6 (BDSEL) goes high. BDSEL is then inverted by U15 and fed to /CS2 of U4 and U5.
+
+Input/Output Data Bus and ACIA Enable
+
+If an "IN" instruction is executed by the CPU, SINP * BDSEL sets U15 P8 (/DIEN) low which enables the DI0-DI7 buffers and disables the DO0-DO7 buffers U12 and U13. 
+
+If an "OUT" instruction is executed by the CPU, SOUTP * BDSEL sets U15 P3 (/DOEN) low which disables the DI0-DI7 buffers and enables the DO0-DO7 buffers U12 and U13.
+
+SOUTP is inverted by U13 and fed to R/W of U4 and U5.
