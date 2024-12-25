@@ -130,3 +130,9 @@ Interrupt Request (IRQ), Bit 7 - The IRQ bit indicates the state of the /IRQ out
 SPECIAL NOTE: MITS software assumes that the 2-SIO board is addressed at location 20 (10H) when used to interface the loading device (tape reader, etc.) A new bootstrap loader labeled "2SIO (for versions 3.2 and later only)" is located in the back of the software manuals. Octal address 005 of the 2SIO boot will initialize the 2SI0 port for your particular device. The octal codes 021 or 025 correspond to the address 005. Both of these codes set the clock divide to Divice by 16. Interrupts should not be enabled.
 
 Note that if the 2-SIO boot loader is used, first start the program (push STOP/RUN switch to RUN), then start the reader.
+
+## ELECTRONIC THEORY
+
+Selection
+
+Address lines A2-A7 and the selected address at SW7 A2-A7 are fed to U10 and U11. If the incoming address matches the selected address, U11 P6 (BDSEL) goes high. BDSEL is then inverted by U15 and fed to /CS2 of U4 and U5.
