@@ -51,14 +51,14 @@ The first two data bits, 0 and 1, control the internal clock divide circuit and 
 
 | BIT 1 | BIT 0 | FUNCTION |
 | :---: | :---: | --- |
-| 0 | 0 | Divide Clock by 1 |
-| 0 | 1 | Divide Clock by 16 |
-| 1 | 0 | Divide Clock by 64 |
+| 0 | 0 | &divide; Clock by 1 |
+| 0 | 1 | &divide; Clock by 16 |
+| 1 | 0 | &divide; Clock by 64 |
 | 1 | 1 | Master Reset |
 
 Normal operations output bits 0 and 1 as equal to 1, and reset the ACIA. Next, bits 0 and 1 are output as equal to 1 and 0 respectively, since the normal incoming clock frequency is 16 times the baud rate. (i. e. When any one of the eight baud rates that appear on the silk-screened board is desired, the Divide by 16 mode should be used.)
 
-In order to select any one of the four additional baud rates, use the Divide by 64 mode (data bits 0 and 1 are equal to 0 and 1 respectively). Next, select the associated baud rate from the following chart:
+In order to select any one of the four additional baud rates, use the &divide; by 64 mode (data bits 0 and 1 are equal to 0 and 1 respectively). Next, select the associated baud rate from the following chart:
 
 | DESIRED BAUD RATE | SELECTED BAUD RATE |
 | :---: | :---: |
@@ -67,7 +67,7 @@ In order to select any one of the four additional baud rates, use the Divide by 
 | 75.0 | 300 |
 | 600 | 2400 |
 
-Note that the selected baud rate is four times greater than the desired baud rate, since the incoming frequency is 16 times the baud rate and is divided by 64 in the ACIA (64 / 16 or 4).
+Note that the selected baud rate is four times greater than the desired baud rate, since the incoming frequency is 16 times the baud rate and is divided by 64 in the ACIA (64 &divide; 16 or 4).
 
 The next three bits of the control register determine word length, parity, and number of stop bits. Consult your I/O device manual for the configuration required. Then, set the bits accordingly to the following table.
 
@@ -121,13 +121,13 @@ Framing Error (FE), Bit 4 - Framing error indicates that the received character 
 
 Receiver Overrun (OVRN), Bit 5 - Overrun is an error flag that indicates that one or more characters in the data stream were lost. That is, a character or a number of characters were received but not read from the Receive Data Register (RDR) prior to subsequent characters being received. The overrun condition begins at the midpoint of the last bit of the second character received in succession without a read of the RDR having occurred. The Overrun does not occur in the Status Register until the valid character prior to Overrun has been read. The RDRF bit remains set until the Overrun is reset. Character synchronization is maintained during the Overrun condition. The Overrun indication is reset after the reading of data from the Receive Data Register. Overrun is also reset by the Master Reset.
 
-Parity Error (PE), Bit 6 - The parity error flag indicates that the number of highs (ones) in the character does not agree with the preselected odd or even parity. Odd parity is defined to be when the total number of ones is odd. The parity error indication will be present as long as the data character is in the RDR. If lo parity is selected, then both the transmitter parity generator output and the receiver parity check results are inhibited.
+Parity Error (PE), Bit 6 - The parity error flag indicates that the number of highs (ones) in the character does not agree with the preselected odd or even parity. Odd parity is defined to be when the total number of ones is odd. The parity error indication will be present as long as the data character is in the RDR. If no parity is selected, then both the transmitter parity generator output and the receiver parity check results are inhibited.
 
 Interrupt Request (IRQ), Bit 7 - The IRQ bit indicates the state of the /IRQ output. Any interrupt condition with its applicable enable will  be indicated in this status bit. Anytime the /IRQ output is low, the IRQ bit will be high to indicate the interrupt or service request status.
 
 * The material included under the heading "Status Register" is Copyright 1975 by Motorola, Inc., Semi-conductor products Division.
 
-SPECIAL NOTE: MITS software assumes that the 2-SIO board is addressed at location 20 (10H) when used to interface the loading device (tape reader, etc.) A new bootstrap loader labeled "2SIO (for versions 3.2 and later only)" is located in the back of the software manuals. Octal address 005 of the 2SIO boot will initialize the 2SI0 port for your particular device. The octal codes 021 or 025 correspond to the address 005. Both of these codes set the clock divide to Divice by 16. Interrupts should not be enabled.
+SPECIAL NOTE: MITS software assumes that the 2-SIO board is addressed at location 16 (10H) when used to interface the loading device (tape reader, etc.) A new bootstrap loader labeled "2SIO (for versions 3.2 and later only)" is located in the back of the software manuals. Octal address 005 of the 2SIO boot will initialize the 2SI0 port for your particular device. The octal codes 021 or 025 correspond to the address 005. Both of these codes set the clock divide to Divice by 16. Interrupts should not be enabled.
 
 Note that if the 2-SIO boot loader is used, first start the program (push STOP/RUN switch to RUN), then start the reader.
 
