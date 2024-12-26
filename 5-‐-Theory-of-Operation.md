@@ -58,9 +58,9 @@ The first two data bits, 0 and 1, control the internal clock divide circuit and 
 
 Normal operations output bits 0 and 1 as equal to 1, and reset the ACIA. Next, bits 0 and 1 are output as equal to 1 and 0 respectively, since the normal incoming clock frequency is 16 times the baud rate. (i. e. When any one of the eight baud rates that appear on the silk-screened board is desired, the Divide by 16 mode should be used.)
 
-In order to select any one of the four additional baud rates, use the &divide; by 64 mode (data bits 0 and 1 are equal to 0 and 1 respectively). Next, select the associated baud rate from the following chart:
+In order to select any one of the four additional baud rates, use the &divide; 64 mode (data bits 0 and 1 are equal to 0 and 1 respectively). Next, select the associated baud rate from the following chart:
 
-| DESIRED BAUD RATE | SELECTED BAUD RATE |
+| DESIRED BAUD RATE<br />&divide; 64 | SELECTED BAUD RATE |
 | :---: | :---: |
 | 27.5 | 110 |
 | 37.5 | 150 |
