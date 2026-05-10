@@ -12,8 +12,9 @@ Mouser # | Mfr. # | Manufacturer | Description | Order Qty. | Price (USD) | Ext.
 710-418117270910 | 418117270910 | Wurth Elektronik | DIP Switches / SIP Switches WS-DITV DIP 10p THT 2.54mm Hrztl Box | 2 | $1.86 | $3.72
 710-418117270908 | 418117270908 | Wurth Elektronik | DIP Switches / SIP Switches WS-DITV DIP 8p THT 2.54mm Hrztl Box | 3 | $2.07 | $6.21
 710-418117270904 | 418117270904 | Wurth Elektronik | DIP Switches / SIP Switches WS-DITV DIP 4p THT 2.54mm Hrztl Box | 2 | $1.22 | $2.44
-652-4609X-1LF-220 | 4609X-101-221LF | Bourns | Resistor Networks & Arrays 9pins 220 OHMS Bussed | 1 | $0.34 | $0.34
 652-4609X-1LF-2.2K | 4609X-101-222LF | Bourns | Resistor Networks & Arrays 9pins 2.2Kohms Bussed | 1 | $0.50 | $0.50
+TBD | TBD | TBD | 0.1uF Capacitor | 17 | $ | $
+TBD | TBD | TBD | 10uF Capacitor | 4 | $ | $
 571-1761683-3 | 1761683-3 | TE Connectivity | Headers & Wire Housings IDC LOW PRO HDR 10P VERT HT BLACK | 4 | $1.23 | $4.92
 595-SN74LS00N | SN74LS00N | Texas Instruments | Logic Gates Quad 2-In Pos NAND | 2 | $0.71 | $1.42
 595-SN74LS85N | SN74LS85N | Texas Instruments | Logic Comparators 4-bit binary or BCD Magnitude Comparator | 2 | $1.52 | $3.04
